@@ -1,0 +1,37 @@
+//sql db and tables
+
+CREATE DATABASE study_manager;
+
+USE study_manager;
+
+CREATE TABLE tasks (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255),
+  description TEXT,
+  deadline DATE
+);
+
+CREATE TABLE timetables (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255),
+  start_date DATE,
+  end_date DATE
+);
+
+CREATE TABLE timetable_entries (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  timetable_id INT,
+  task_id INT,
+  day_of_week VARCHAR(20),
+  start_time varchar(30),
+  end_time varchar(30);
+);
+
+CREATE TABLE pomodoro_sessions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  task_id INT,
+  start_time varchar(30),
+  end_time varchar(30),
+  duration_minutes INT,
+  completed BOOLEAN
+);
